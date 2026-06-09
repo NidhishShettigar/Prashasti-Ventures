@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 145 63% 42%;
+    --primary-foreground: 0 0% 2%;
+
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 145 63% 42%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 145 63% 42%;
+
+    --radius: 0.75rem;
+
+    --green: 145 63% 42%;
+    --green-light: 145 63% 55%;
+    --green-dark: 145 63% 30%;
+    --charcoal: 0 0% 4%;
+    --charcoal-light: 0 0% 8%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 145 63% 42%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 145 63% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(145 63% 42%), hsl(145 63% 58%));
+  }
+  .text-gradient-white {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(0 0% 95%), hsl(0 0% 75%));
+  }
+
+  /* Hover-only border - White variant (stronger dark border, no glow) */
+  .hover-border-white {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    background-color: transparent;
+  }
+  .hover-border-white:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.18);
+  }
+
+  /* Hover-only border - Green variant (stronger dark border, no glow) */
+  .hover-border-green {
+    border: 1px solid rgba(34, 197, 94, 0.1);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    background-color: transparent;
+  }
+  .hover-border-green:hover {
+    border-color: rgba(34, 197, 94, 0.65);
+    box-shadow: 0 0 16px rgba(34, 197, 94, 0.28);
+  }
+
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  /* Clean button hover - scale + glow */
+  .btn-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .btn-hover:hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+  .btn-hover-green:hover {
+    box-shadow: 0 0 18px hsl(145 63% 42% / 0.32);
+  }
+  .btn-hover-white:hover {
+    box-shadow: 0 0 18px hsl(0 0% 95% / 0.2);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent browser autofill from overriding dark theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px hsl(var(--card)) inset !important;
+  box-shadow: 0 0 0 1000px hsl(var(--card)) inset !important;
+  -webkit-text-fill-color: hsl(var(--foreground)) !important;
+  caret-color: hsl(var(--foreground)) !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
